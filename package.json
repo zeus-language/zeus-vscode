@@ -1,0 +1,81 @@
+{
+  "name": "zeus-language-configuration",
+  "displayName": "Zeus Configuration",
+  "description": "Language Configuration Sample",
+  "version": "0.0.1",
+  "publisher": "vscode-samples",
+  "engines": {
+    "vscode": "^1.28.0"
+  },
+  "categories": [
+    "Programming Languages"
+  ],
+  "main": "./client/out/extension",
+  "contributes": {
+    "configuration": {
+      "type": "object",
+      "title": "Zeus Language Server",
+      "properties": {
+        "zeusLanguageServer.stdLibDirectory": {
+          "scope": "application",
+          "type": "string",
+          "format": "path",
+          "description": "zeus standard library folder"
+        },
+        "zeusLanguageServer.zeusLsBinary": {
+          "scope": "application",
+          "type": "string",
+          "format": "path",
+          "description": "Path to the zeus-ls binary"
+        },
+        "zeusLanguageServer.trace.server": {
+          "scope": "window",
+          "type": "string",
+          "enum": [
+            "off",
+            "messages",
+            "verbose"
+          ],
+          "default": "off",
+          "description": "Traces the communication between VS Code and the language server."
+        }
+      }
+    },
+    "languages": [
+      {
+        "id": "zeus",
+        "extensions": [
+          ".zeus"
+        ],
+        "aliases": [
+          "zeus"
+        ],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "zeus",
+        "scopeName": "source.zeus",
+        "path": "./syntaxes/zeus.tmLanguage.json"
+      }
+    ]
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -b",
+    "watch": "tsc -b -w",
+    "lint": "eslint ./client/src --ext .ts,.tsx",
+    "postinstall": "cd client && npm install cd ..",
+    "test": "sh ./scripts/e2e.sh"
+  },
+  "devDependencies": {
+    "@types/mocha": "^10.0.6",
+    "@types/node": "^18.14.6",
+    "@typescript-eslint/eslint-plugin": "^6.14.0",
+    "@typescript-eslint/parser": "^6.14.0",
+    "eslint": "^8.56.0",
+    "mocha": "^10.2.0",
+    "typescript": "^5.3.3"
+  }
+}
