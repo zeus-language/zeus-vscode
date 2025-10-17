@@ -1,15 +1,19 @@
 {
-  "name": "zeus-language-configuration",
-  "displayName": "Zeus Configuration",
-  "description": "Language Configuration Sample",
+  "name": "zeus-language",
+  "displayName": "Zeus Language Support",
+  "description": "VSCode extension for the Zeus programming language",
+  "publisher": "ZeusProject",
   "version": "0.0.1",
-  "publisher": "vscode-samples",
   "engines": {
-    "vscode": "^1.28.0"
+    "vscode": "^1.105.0"
   },
   "categories": [
     "Programming Languages"
   ],
+  "activationEvents": [],
+  "repository": {
+    "url": "https://github.com/zeus-language/zeus-vscode"
+  },
   "main": "./client/out/extension",
   "contributes": {
     "configuration": {
@@ -77,5 +81,8 @@
     "eslint": "^8.56.0",
     "mocha": "^10.2.0",
     "typescript": "^5.3.3"
+  },
+  "dependencies": {
+    "vsce": "^2.15.0"
   }
 }
