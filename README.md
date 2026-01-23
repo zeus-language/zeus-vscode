@@ -1,4 +1,4 @@
-# Language Configuration Sample
+# Zeus VSCode Plugin
 
 This is the source code for the [Language Configuration Guide](https://code.visualstudio.com/api/language-extensions/language-configuration-guide). This sample controls the following [Declarative Language Features](https://code.visualstudio.com/api/language-extensions/overview#declarative-language-support) for JavaScript:
 
